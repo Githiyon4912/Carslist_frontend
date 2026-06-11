@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import AppHeader from '../components/layout/AppHeader';
 import CarCatalogCard from '../components/cars/CarCatalogCard';
 import { useCars } from '../hooks/useCars';
+import { useAuthStore } from '../store/authStore';
 import { CardSkeleton } from '../components/ui/LoadingSkeleton';
 
 const HERO_IMAGES = [
@@ -32,6 +33,7 @@ const STEPS = [
 ];
 
 export default function Landing() {
+  const token = useAuthStore((s) => s.token);
   const { data, isLoading } = useCars({ limit: 12, sort: 'price-asc' });
 
   return (
@@ -60,12 +62,29 @@ export default function Landing() {
               >
                 Find my cars →
               </Link>
-              <Link
-                to="/login"
-                className="inline-flex items-center rounded-full border border-white/30 px-8 py-3.5 text-base font-semibold text-white transition hover:bg-white/10"
-              >
-                Sign in
-              </Link>
+              {token ? (
+                <>
+                  <Link
+                    to="/browse"
+                    className="inline-flex items-center rounded-full border border-white/30 px-8 py-3.5 text-base font-semibold text-white transition hover:bg-white/10"
+                  >
+                    Browse cars
+                  </Link>
+                  <Link
+                    to="/profile"
+                    className="inline-flex items-center rounded-full border border-white/30 px-8 py-3.5 text-base font-semibold text-white transition hover:bg-white/10"
+                  >
+                    My account
+                  </Link>
+                </>
+              ) : (
+                <Link
+                  to="/login"
+                  className="inline-flex items-center rounded-full border border-white/30 px-8 py-3.5 text-base font-semibold text-white transition hover:bg-white/10"
+                >
+                  Sign in
+                </Link>
+              )}
             </div>
           </div>
 

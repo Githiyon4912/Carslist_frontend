@@ -2,16 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 
-function getInitials(email) {
+function getInitials(name, email) {
+  if (name?.trim()) return name.trim().slice(0, 2).toUpperCase();
   if (!email) return '?';
-  const name = email.split('@')[0];
-  return name.slice(0, 2).toUpperCase();
+  return email.split('@')[0].slice(0, 2).toUpperCase();
 }
 
 export default function ProfileDropdown({ dark = false }) {
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
+  const label = user?.name?.trim() || user?.email || 'Account';
 
   useEffect(() => {
     const onClickOutside = (e) => {
@@ -30,8 +31,6 @@ export default function ProfileDropdown({ dark = false }) {
     };
   }, []);
 
-  if (!user) return null;
-
   return (
     <div className="relative" ref={ref}>
       <button
@@ -47,7 +46,7 @@ export default function ProfileDropdown({ dark = false }) {
         aria-label="Account menu"
       >
         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-accent text-sm font-bold text-white">
-          {getInitials(user.email)}
+          {getInitials(user?.name, user?.email)}
         </span>
       </button>
 
@@ -57,7 +56,10 @@ export default function ProfileDropdown({ dark = false }) {
           className="absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-xl border border-border bg-surface-elevated py-1 shadow-xl shadow-blue-900/10"
         >
           <div className="border-b border-border px-4 py-3">
-            <p className="truncate text-sm font-semibold text-ink">{user.email}</p>
+            <p className="truncate text-sm font-semibold text-ink">{label}</p>
+            {user?.email && user?.name?.trim() && (
+              <p className="truncate text-xs text-ink-muted">{user.email}</p>
+            )}
             <p className="text-xs text-ink-muted">Signed in</p>
           </div>
           <Link

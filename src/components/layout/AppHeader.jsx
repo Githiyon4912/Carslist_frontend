@@ -36,14 +36,22 @@ export default function AppHeader({ dark = false }) {
           >
             Browse
           </Link>
-          {!isHome && (
+          <Link
+            to="/questionnaire"
+            className={`rounded-full px-3 py-1.5 font-medium ${
+              dark ? 'text-blue-100 hover:text-white' : 'text-ink-muted hover:text-accent'
+            } ${isHome ? 'hidden sm:inline' : ''}`}
+          >
+            Find My Match
+          </Link>
+          {token && (
             <Link
-              to="/questionnaire"
+              to="/shortlist"
               className={`hidden rounded-full px-3 py-1.5 font-medium sm:inline ${
                 dark ? 'text-blue-100 hover:text-white' : 'text-ink-muted hover:text-accent'
               }`}
             >
-              Find My Match
+              Shortlist
             </Link>
           )}
           {token ? (

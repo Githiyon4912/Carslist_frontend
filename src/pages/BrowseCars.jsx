@@ -35,7 +35,7 @@ export default function BrowseCars() {
   );
 
   const { data: filterOptions } = useCarFilters();
-  const { data, isLoading, isFetching } = useCars(queryParams);
+  const { data, isLoading, isFetching, isError, error, refetch } = useCars(queryParams);
 
   const handleFilterChange = (next) => {
     setFilters(next);
@@ -78,6 +78,20 @@ export default function BrowseCars() {
             {Array.from({ length: 8 }).map((_, i) => (
               <CardSkeleton key={i} />
             ))}
+          </div>
+        ) : isError ? (
+          <div className="mt-16 text-center">
+            <p className="text-lg font-semibold text-ink">Could not load cars</p>
+            <p className="mt-2 text-ink-muted">
+              {error?.response?.data?.error || 'Check your connection and try again.'}
+            </p>
+            <button
+              type="button"
+              onClick={() => refetch()}
+              className="mt-4 rounded-xl bg-accent px-5 py-2.5 text-sm font-bold text-white"
+            >
+              Retry
+            </button>
           </div>
         ) : data?.cars?.length === 0 ? (
           <div className="mt-16 text-center">

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useAuthStore } from '../../store/authStore';
 
 const EXPLORE_LINKS = [
   { to: '/browse', label: 'Browse cars' },
@@ -6,14 +7,19 @@ const EXPLORE_LINKS = [
   { to: '/shortlist', label: 'My shortlist' },
 ];
 
-const ACCOUNT_LINKS = [
-  { to: '/login', label: 'Sign in' },
-  { to: '/saved', label: 'Saved lists' },
-  { to: '/profile', label: 'Profile' },
-];
-
 export default function AppFooter() {
+  const token = useAuthStore((s) => s.token);
   const year = new Date().getFullYear();
+
+  const accountLinks = token
+    ? [
+        { to: '/profile', label: 'Profile' },
+        { to: '/saved', label: 'Saved lists' },
+      ]
+    : [
+        { to: '/login', label: 'Sign in' },
+        { to: '/saved', label: 'Saved lists' },
+      ];
 
   return (
     <footer className="mt-auto border-t border-border bg-navy text-blue-100">
@@ -58,7 +64,7 @@ export default function AppFooter() {
               Account
             </h3>
             <ul className="mt-4 space-y-2.5">
-              {ACCOUNT_LINKS.map(({ to, label }) => (
+              {accountLinks.map(({ to, label }) => (
                 <li key={to}>
                   <Link
                     to={to}

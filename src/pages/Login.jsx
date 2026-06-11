@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
+import { useAuthHydrated } from '../hooks/useAuthHydrated';
 import AppHeader from '../components/layout/AppHeader';
 
 export default function Login() {
@@ -8,10 +9,17 @@ export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const { login, register, isLoggingIn, isRegistering } = useAuth();
+  const { login, register, isLoggingIn, isRegistering, token } = useAuth();
+  const hydrated = useAuthHydrated();
   const navigate = useNavigate();
   const location = useLocation();
-  const from = location.state?.from || '/shortlist';
+  const from = location.state?.from || '/';
+
+  useEffect(() => {
+    if (hydrated && token) {
+      navigate(from, { replace: true });
+    }
+  }, [hydrated, token, from, navigate]);
   const successMessage = location.state?.message;
 
   const handleSubmit = async (e) => {

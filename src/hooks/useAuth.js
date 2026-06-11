@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import api from '../lib/axios';
@@ -17,6 +18,19 @@ export function useAuth() {
     enabled: Boolean(token),
     retry: false,
   });
+
+  useEffect(() => {
+    if (meQuery.data) {
+      updateUser(meQuery.data);
+    }
+  }, [meQuery.data, updateUser]);
+
+  useEffect(() => {
+    if (meQuery.isError && meQuery.error?.response?.status === 401) {
+      logout();
+      queryClient.clear();
+    }
+  }, [meQuery.isError, meQuery.error, logout, queryClient]);
 
   const loginMutation = useMutation({
     mutationFn: async ({ email, password }) => {
