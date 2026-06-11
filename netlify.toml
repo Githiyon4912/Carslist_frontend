@@ -1,3 +1,9 @@
+
+
+# Required in Netlify dashboard → Site settings → Environment variables:
+#   VITE_API_URL = https://YOUR-DEPLOYED-API.onrender.com/api
+# Do NOT use localhost — browsers block public sites from calling loopback.
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
